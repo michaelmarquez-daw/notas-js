@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boletín de notas DAW</title>
+  <meta name="description" content="Calculadora de la media del ciclo de Desarrollo de Aplicaciones Web.">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="hoja">
+    <header class="cabecera">
+      <p class="cabecera-tipo">Boletín de calificaciones</p>
+      <h1>Desarrollo de Aplicaciones Web</h1>
+      <p class="cabecera-datos">Ciclo Formativo de Grado Superior &middot; calculadora de la media del ciclo</p>
+    </header>
+
+    <main class="contenido">
+      <section class="notas" aria-labelledby="titulo-notas">
+        <div class="notas-cabecera">
+          <h2 id="titulo-notas">Calificaciones por módulo</h2>
+          <div class="filtro">
+            <label for="filtro-curso">Mostrar</label>
+            <select id="filtro-curso">
+              <option value="todos">Los dos cursos</option>
+              <option value="1">Primer curso</option>
+              <option value="2">Segundo curso</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="ayuda" id="ayuda-notas">Nota de 0 a 10, con coma o punto y hasta dos decimales. Deja el campo vacío si aún no tienes nota.</p>
+
+        <table class="tabla" id="tabla-notas">
+          <thead>
+            <tr>
+              <th scope="col">Módulo</th>
+              <th scope="col" class="col-horas">Horas</th>
+              <th scope="col" class="col-nota">Nota</th>
+              <th scope="col">Calificación</th>
+            </tr>
+          </thead>
+        </table>
+        <p class="aviso-carga" id="aviso-carga">Cargando módulos... Si este mensaje no desaparece, abre la página desde un servidor local (Live Server o XAMPP) y no con doble clic.</p>
+      </section>
+
+      <div class="lateral">
+        <section class="resumen" aria-labelledby="titulo-resumen">
+          <h2 id="titulo-resumen">Resumen <span class="ambito" id="ambito">del ciclo completo</span></h2>
+
+          <dl class="medias">
+            <div class="dato dato-principal">
+              <dt>Media del ciclo (oficial)</dt>
+              <dd id="media-simple">sin notas</dd>
+            </div>
+            <div class="dato">
+              <dt>Media ponderada por horas</dt>
+              <dd id="media-ponderada">sin notas</dd>
+            </div>
+          </dl>
+
+          <dl class="recuento">
+            <div><dt>Aprobados</dt><dd id="num-aprobados">0</dd></div>
+            <div><dt>Suspensos</dt><dd id="num-suspensos">0</dd></div>
+            <div><dt>Sin nota</dt><dd id="num-pendientes">0</dd></div>
+          </dl>
+
+          <h3>Notas por módulo</h3>
+          <ol class="grafico" id="grafico"></ol>
+          <p class="pie-grafico">La línea vertical marca el 5.</p>
+        </section>
+
+        <section class="acciones" aria-labelledby="titulo-acciones">
+          <h2 id="titulo-acciones">Copia de las notas</h2>
+          <p>Las notas se guardan en este navegador. Para pasarlas a otro ordenador, expórtalas a un archivo.</p>
+          <div class="botones">
+            <button type="button" id="boton-exportar">Exportar notas</button>
+            <button type="button" id="boton-importar">Importar notas</button>
+            <input type="file" id="archivo-importar" accept=".json,application/json" hidden>
+            <button type="button" id="boton-borrar" class="boton-peligro">Borrar todas</button>
+          </div>
+          <p class="mensaje" id="mensaje" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <template id="plantilla-fila">
+    <tr>
+      <th scope="row" class="celda-modulo"><label></label></th>
+      <td class="col-horas"></td>
+      <td class="col-nota">
+        <input type="text" inputmode="decimal" autocomplete="off" class="campo-nota">
+        <p class="error" hidden></p>
+      </td>
+      <td class="celda-resultado"></td>
+    </tr>
+  </template>
+</body>
+</html>

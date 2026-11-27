@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pruebas de calculos.js</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; color: #1d2630; }
+    li { margin: 2px 0; font-family: Consolas, monospace; font-size: 14px; }
+    .ok { color: #2d6a3e; }
+    .fallo { color: #a1342a; font-weight: bold; }
+    #total { font-size: 18px; }
+  </style>
+</head>
+<body>
+  <h1>Pruebas de calculos.js</h1>
+  <p id="total">Ejecutando...</p>
+  <ul id="resultados"></ul>
+
+  <script type="module">
+    import {
+      redondear, validarNota, estaAprobado, mediaSimple,
+      mediaPonderada, contarResultados, calificacion, formatearNota,
+    } from '../js/calculos.js';
+
+    const lista = document.querySelector('#resultados');
+    let pasadas = 0;
+    let falladas = 0;
+
+    function comprobar(descripcion, obtenido, esperado) {
+      const correcto = JSON.stringify(obtenido) === JSON.stringify(esperado);
+      const li = document.createElement('li');
+      li.className = correcto ? 'ok' : 'fallo';
+      li.textContent = correcto
+        ? `OK     ${descripcion}`
+        : `FALLO  ${descripcion}: esperado ${JSON.stringify(esperado)}, obtenido ${JSON.stringify(obtenido)}`;
+      lista.append(li);
+      if (correcto) {
+        pasadas++;
+      } else {
+        falladas++;
+      }
+    }
+
+    // redondear
+    comprobar('redondear(7.456) da 7.46', redondear(7.456), 7.46);
+    comprobar('redondear(1.005) da 1.01 (caso típico de coma flotante)', redondear(1.005), 1.01);
+    comprobar('redondear(2.675) da 2.68', redondear(2.675), 2.68);
+    comprobar('redondear(6.6666, 1) da 6.7', redondear(6.6666, 1), 6.7);
+    comprobar('redondear(8) se queda en 8', redondear(8), 8);
+
+    // validarNota
+    comprobar('"7,5" con coma es válida', validarNota('7,5'), { valida: true, valor: 7.5, error: '' });
+    comprobar('"8.25" con punto es válida', validarNota('8.25'), { valida: true, valor: 8.25, error: '' });
+    comprobar('"  10 " con espacios es válida', validarNota('  10 ').valor, 10);
+    comprobar('"0" es válida', validarNota('0').valida, true);
+    comprobar('campo vacío no es error y no tiene valor', validarNota(''), { valida: true, valor: null, error: '' });
+    comprobar('"abc" no es un número', validarNota('abc').error, 'Escribe un número, por ejemplo 7,5.');
+    comprobar('"7,5,1" no es un número', validarNota('7,5,1').valida, false);
+    comprobar('"11" está fuera de rango', validarNota('11').error, 'La nota tiene que estar entre 0 y 10.');
+    comprobar('"-1" está fuera de rango', validarNota('-1').error, 'La nota tiene que estar entre 0 y 10.');
+    comprobar('"-0" está fuera de rango', validarNota('-0').error, 'La nota tiene que estar entre 0 y 10.');
+    comprobar('"6,125" tiene demasiados decimales', validarNota('6,125').error, 'Pon como mucho dos decimales.');
+    comprobar('"1e1" no se acepta aunque Number() lo entienda', validarNota('1e1').valida, false);
+
+    // aprobado y calificación
+    comprobar('5 es aprobado', estaAprobado(5), true);
+    comprobar('4.99 es suspenso', estaAprobado(4.99), false);
+    comprobar('calificacion(4.5) es Insuficiente', calificacion(4.5), 'Insuficiente');
+    comprobar('calificacion(6.5) es Bien', calificacion(6.5), 'Bien');
+    comprobar('calificacion(8.99) es Notable', calificacion(8.99), 'Notable');
+    comprobar('calificacion(9) es Sobresaliente', calificacion(9), 'Sobresaliente');
+
+    // medias
+    comprobar('mediaSimple([]) es null', mediaSimple([]), null);
+    comprobar('mediaSimple([5, 6, 8]) es 6.33', mediaSimple([5, 6, 8]), 6.33);
+    comprobar('mediaPonderada([]) es null', mediaPonderada([]), null);
+    comprobar(
+      'mediaPonderada: 10 en 270 h y 5 en 90 h da 8.75',
+      mediaPonderada([{ nota: 10, horas: 270 }, { nota: 5, horas: 90 }]),
+      8.75,
+    );
+    comprobar(
+      'mediaPonderada con horas iguales coincide con la simple',
+      mediaPonderada([{ nota: 5, horas: 100 }, { nota: 6, horas: 100 }, { nota: 8, horas: 100 }]),
+      mediaSimple([5, 6, 8]),
+    );
+
+    // recuento y formato
+    comprobar('contarResultados([4, 5, 9.5, 3])', contarResultados([4, 5, 9.5, 3]), { aprobados: 2, suspensos: 2 });
+    comprobar('contarResultados([]) da ceros', contarResultados([]), { aprobados: 0, suspensos: 0 });
+    comprobar('formatearNota(7.5) usa coma y dos decimales', formatearNota(7.5), '7,50');
+
+    const total = document.querySelector('#total');
+    total.textContent = `${pasadas} de ${pasadas + falladas} pruebas superadas`;
+    total.className = falladas === 0 ? 'ok' : 'fallo';
+  </script>
+</body>
+</html>

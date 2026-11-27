@@ -1,0 +1,15 @@
+[
+  { "id": "prog", "siglas": "PROG", "nombre": "Programación", "curso": 1, "horas": 270 },
+  { "id": "bd", "siglas": "BD", "nombre": "Bases de datos", "curso": 1, "horas": 205 },
+  { "id": "si", "siglas": "SI", "nombre": "Sistemas informáticos", "curso": 1, "horas": 205 },
+  { "id": "lm", "siglas": "LMSGI", "nombre": "Lenguajes de marcas y sistemas de gestión de información", "curso": 1, "horas": 140 },
+  { "id": "ed", "siglas": "ED", "nombre": "Entornos de desarrollo", "curso": 1, "horas": 90 },
+  { "id": "fol", "siglas": "FOL", "nombre": "Formación y orientación laboral", "curso": 1, "horas": 90 },
+  { "id": "dwec", "siglas": "DWEC", "nombre": "Desarrollo web en entorno cliente", "curso": 2, "horas": 140 },
+  { "id": "dwes", "siglas": "DWES", "nombre": "Desarrollo web en entorno servidor", "curso": 2, "horas": 180 },
+  { "id": "daw", "siglas": "DAW", "nombre": "Despliegue de aplicaciones web", "curso": 2, "horas": 90 },
+  { "id": "diw", "siglas": "DIW", "nombre": "Diseño de interfaces web", "curso": 2, "horas": 120 },
+  { "id": "eie", "siglas": "EIE", "nombre": "Empresa e iniciativa emprendedora", "curso": 2, "horas": 65 },
+  { "id": "ing", "siglas": "ING", "nombre": "Inglés técnico", "curso": 2, "horas": 40 },
+  { "id": "proy", "siglas": "PROY", "nombre": "Proyecto de desarrollo de aplicaciones web", "curso": 2, "horas": 40 }
+]
