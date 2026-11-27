@@ -11,8 +11,8 @@
 <body>
   <div class="hoja">
     <header class="cabecera">
-      <h1>Desarrollo de Aplicaciones Web</h1>
-      <p class="cabecera-datos">Ciclo Formativo de Grado Superior &middot; calculadora de la media del ciclo</p>
+      <h1>Boletín de notas DAW</h1>
+      <p class="cabecera-datos">Calculadora de la media del ciclo de Grado Superior de Desarrollo de Aplicaciones Web</p>
     </header>
 
     <main class="contenido">
@@ -42,6 +42,7 @@
           </thead>
         </table>
         <p class="aviso-carga" id="aviso-carga">Cargando módulos... Si este mensaje no desaparece, abre la página desde un servidor local (Live Server o XAMPP) y no con doble clic.</p>
+        <p class="media-movil" id="media-movil" aria-hidden="true"></p>
       </section>
 
       <div class="lateral">
@@ -50,7 +51,7 @@
 
           <dl class="medias">
             <div class="dato dato-principal">
-              <dt>Media del ciclo (oficial)</dt>
+              <dt id="etiqueta-media">Media provisional</dt>
               <dd id="media-simple">sin notas</dd>
             </div>
             <div class="dato">
@@ -58,6 +59,7 @@
               <dd id="media-ponderada">sin notas</dd>
             </div>
           </dl>
+          <p class="ayuda">La oficial es la media aritmética de todos los módulos y solo existe cuando están todos aprobados; hasta entonces sale como provisional. En la ponderada cada módulo cuenta según sus horas, que son aproximadas.</p>
 
           <dl class="recuento">
             <div><dt>Aprobados</dt><dd id="num-aprobados">0</dd></div>
@@ -83,6 +85,14 @@
         </section>
       </div>
     </main>
+
+    <footer class="pie">
+      <p>Michael Márquez Calvo. La hice para el módulo de Desarrollo web en entorno cliente, en 2º de DAW.</p>
+      <p class="pie-enlaces">
+        <a href="https://github.com/michaelmarquez-daw/notas-js">Código en GitHub</a>
+        <a href="https://michaelmarquez-daw.github.io/">Volver al portfolio</a>
+      </p>
+    </footer>
   </div>
 
   <template id="plantilla-fila">
@@ -91,9 +101,11 @@
       <td class="col-horas"></td>
       <td class="col-nota">
         <input type="text" inputmode="decimal" autocomplete="off" class="campo-nota">
-        <p class="error" hidden></p>
       </td>
-      <td class="celda-resultado"></td>
+      <td class="celda-resultado">
+        <span class="calificacion"></span>
+        <p class="error" role="alert" hidden></p>
+      </td>
     </tr>
   </template>
 </body>

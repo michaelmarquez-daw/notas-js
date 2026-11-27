@@ -20,7 +20,7 @@
   <script type="module">
     import {
       redondear, validarNota, estaAprobado, mediaSimple,
-      mediaPonderada, contarResultados, calificacion, formatearNota,
+      mediaPonderada, contarResultados, calificacion, formatearNota, esMediaOficial,
     } from '../js/calculos.js';
 
     const lista = document.querySelector('#resultados');
@@ -58,6 +58,7 @@
     comprobar('"7,5,1" no es un número', validarNota('7,5,1').valida, false);
     comprobar('"11" está fuera de rango', validarNota('11').error, 'La nota tiene que estar entre 0 y 10.');
     comprobar('"-1" está fuera de rango', validarNota('-1').error, 'La nota tiene que estar entre 0 y 10.');
+    comprobar('"-0" da el mensaje del rango', validarNota('-0').error, 'La nota tiene que estar entre 0 y 10.');
     comprobar('"6,125" tiene demasiados decimales', validarNota('6,125').error, 'Pon como mucho dos decimales.');
     comprobar('"1e1" no se acepta aunque Number() lo entienda', validarNota('1e1').valida, false);
 
@@ -83,6 +84,12 @@
       mediaPonderada([{ nota: 5, horas: 100 }, { nota: 6, horas: 100 }, { nota: 8, horas: 100 }]),
       mediaSimple([5, 6, 8]),
     );
+
+    // media oficial
+    comprobar('esMediaOficial: todo con nota y aprobado', esMediaOficial([5, 7, 9], 3), true);
+    comprobar('esMediaOficial: falta un módulo por nota', esMediaOficial([5, 7], 3), false);
+    comprobar('esMediaOficial: hay un suspenso', esMediaOficial([4, 7, 9], 3), false);
+    comprobar('esMediaOficial: sin módulos no hay media oficial', esMediaOficial([], 0), false);
 
     // recuento y formato
     comprobar('contarResultados([4, 5, 9.5, 3])', contarResultados([4, 5, 9.5, 3]), { aprobados: 2, suspensos: 2 });

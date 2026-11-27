@@ -3,6 +3,7 @@ import {
   mediaSimple,
   mediaPonderada,
   contarResultados,
+  esMediaOficial,
   estaAprobado,
   calificacion,
   formatearNota,
@@ -85,10 +86,14 @@ function rellenarCampos() {
   }
 }
 
+// El error va en la celda de Calificación, en lugar de la calificación,
+// para que no se apriete en la columna estrecha de la nota.
 function mostrarError(campo, texto) {
   const error = document.getElementById(`error-${campo.dataset.id}`);
+  const calificacionFila = campo.closest('tr').querySelector('.calificacion');
   error.textContent = texto;
   error.hidden = texto === '';
+  calificacionFila.hidden = texto !== '';
   if (texto) {
     campo.setAttribute('aria-invalid', 'true');
   } else {
@@ -98,14 +103,15 @@ function mostrarError(campo, texto) {
 
 function actualizarResultado(id) {
   const celda = tabla.querySelector(`tr[data-id="${id}"] .celda-resultado`);
+  const texto = celda.querySelector('.calificacion');
   const nota = notas[id];
   celda.classList.remove('aprobado', 'suspenso');
 
   if (nota === undefined) {
-    celda.textContent = 'Sin nota';
+    texto.textContent = 'Sin nota';
     return;
   }
-  celda.textContent = calificacion(nota);
+  texto.textContent = calificacion(nota);
   celda.classList.add(estaAprobado(nota) ? 'aprobado' : 'suspenso');
 }
 
@@ -119,6 +125,14 @@ function textoMedia(media) {
   return media === null ? 'sin notas' : formatearNota(media);
 }
 
+// "Oficial" solo cuando todos los módulos que se ven tienen nota y están aprobados.
+// Con el filtro de un curso no es la media del ciclo, así que se dice de qué curso es.
+function etiquetaMedia(listaNotas, totalVisibles) {
+  if (!esMediaOficial(listaNotas, totalVisibles)) return 'Media provisional';
+  if (filtroCurso.value === 'todos') return 'Media del ciclo (oficial)';
+  return `Media ${AMBITO[filtroCurso.value]}`;
+}
+
 function actualizarResumen() {
   const visibles = modulosVisibles();
   const conNota = visibles
@@ -129,7 +143,11 @@ function actualizarResumen() {
 
   document.querySelector('#ambito').textContent = AMBITO[filtroCurso.value];
   document.querySelector('#media-ponderada').textContent = textoMedia(mediaPonderada(conNota));
-  document.querySelector('#media-simple').textContent = textoMedia(mediaSimple(listaNotas));
+  const etiqueta = etiquetaMedia(listaNotas, visibles.length);
+  const media = textoMedia(mediaSimple(listaNotas));
+  document.querySelector('#etiqueta-media').textContent = etiqueta;
+  document.querySelector('#media-simple').textContent = media;
+  document.querySelector('#media-movil').textContent = `${etiqueta}: ${media}`;
   document.querySelector('#num-aprobados').textContent = aprobados;
   document.querySelector('#num-suspensos').textContent = suspensos;
   document.querySelector('#num-pendientes').textContent = visibles.length - conNota.length;
@@ -143,13 +161,22 @@ function pintarGrafico(lista) {
   for (const modulo of lista) {
     const nota = notas[modulo.id];
     const elemento = document.createElement('li');
-    elemento.innerHTML = `
-      <abbr class="grafico-siglas" title="${modulo.nombre}">${modulo.siglas}</abbr>
-      <span class="grafico-pista" aria-hidden="true"><span class="grafico-barra"></span></span>
-      <span class="grafico-valor"></span>`;
 
-    const barra = elemento.querySelector('.grafico-barra');
-    const valor = elemento.querySelector('.grafico-valor');
+    const siglas = document.createElement('abbr');
+    siglas.className = 'grafico-siglas';
+    siglas.title = modulo.nombre;
+    siglas.textContent = modulo.siglas;
+
+    const pista = document.createElement('span');
+    pista.className = 'grafico-pista';
+    pista.setAttribute('aria-hidden', 'true');
+    const barra = document.createElement('span');
+    barra.className = 'grafico-barra';
+    pista.append(barra);
+
+    const valor = document.createElement('span');
+    valor.className = 'grafico-valor';
+    elemento.append(siglas, pista, valor);
     if (nota === undefined) {
       valor.textContent = '-';
       valor.title = 'Sin nota';

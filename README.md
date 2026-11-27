@@ -17,4 +17,5 @@ Usa `fetch` y módulos, así que con doble clic en `index.html` no funciona: hay
 - `calculos.js` no toca el DOM, así las medias y la validación se pueden probar por separado.
 - La nota es un campo de texto con `inputmode="decimal"` y no `type="number"`, porque con la coma ("7,5") cada navegador hace una cosa.
 - Las horas de cada módulo están en `modulos.json` y son aproximadas. La FCT no está porque es apto o no apto.
-- La cifra grande es la media aritmética, que es la oficial. La ponderada por horas la añadí porque quería ver cuánto pesa cada módulo. Las notas oficiales son enteras, pero dejo poner decimales para ir calculando con las de cada evaluación.
+- La cifra grande es la media aritmética. Solo pone "oficial" cuando todos los módulos tienen nota y están aprobados, porque antes la media del ciclo no existe; mientras tanto sale como "Media provisional". La ponderada por horas la añadí porque quería ver cuánto pesa cada módulo. Las notas oficiales son enteras, pero dejo poner decimales para ir calculando con las de cada evaluación.
+- En pantallas estrechas el resumen queda debajo de la tabla, así que al final de la tabla hay una línea fija con la media para verla mientras escribes.

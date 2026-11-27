@@ -25,7 +25,8 @@ export function validarNota(texto) {
   }
 
   const valor = Number(limpio);
-  if (valor < NOTA_MINIMA || valor > NOTA_MAXIMA) {
+  // Con el signo se mira aparte porque "-0" pasaría el rango (-0 < 0 es false)
+  if (limpio.startsWith('-') || valor < NOTA_MINIMA || valor > NOTA_MAXIMA) {
     return { valida: false, valor: null, error: 'La nota tiene que estar entre 0 y 10.' };
   }
   if (!/^\d+(\.\d{1,2})?$/.test(limpio)) {
@@ -36,6 +37,11 @@ export function validarNota(texto) {
 
 export function estaAprobado(nota) {
   return nota >= NOTA_APROBADO;
+}
+
+// La media del ciclo solo es oficial con todos los módulos con nota y aprobados.
+export function esMediaOficial(notas, totalModulos) {
+  return totalModulos > 0 && notas.length === totalModulos && notas.every(estaAprobado);
 }
 
 export function mediaSimple(notas) {

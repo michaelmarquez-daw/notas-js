@@ -32,6 +32,12 @@ h2,
 h3 {
   font-weight: normal;
   margin: 0;
+  text-wrap: balance;
+}
+
+/* Para que no quede una palabra sola en la última línea */
+p {
+  text-wrap: pretty;
 }
 
 :focus-visible {
@@ -104,6 +110,7 @@ select {
 .ayuda {
   margin: 4px 0 8px;
   font-size: 13px;
+  line-height: 1.5;
   color: var(--tinta-suave);
 }
 
@@ -175,13 +182,15 @@ select {
 }
 
 .error {
-  margin: 2px 0 0;
-  font-size: 12px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: normal;
+  line-height: 1.3;
   color: var(--suspenso);
 }
 
 .celda-resultado {
-  width: 8rem;
+  width: 9rem;
   color: var(--tinta-suave);
 }
 
@@ -237,7 +246,12 @@ dd {
   border-bottom: 1px solid var(--linea);
 }
 
+/* En columna y con el número abajo: así las dos cifras quedan a la misma altura
+   aunque una etiqueta ocupe dos líneas */
 .dato {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   padding: 8px 0;
 }
 
@@ -357,6 +371,7 @@ h3 {
 .acciones p {
   margin: 4px 0 10px;
   font-size: 13px;
+  line-height: 1.5;
   color: var(--tinta-suave);
 }
 
@@ -374,8 +389,11 @@ button {
   cursor: pointer;
 }
 
-button:hover {
-  background: var(--fondo-curso);
+/* Solo con ratón: en el móvil el gris se quedaba puesto después de tocar */
+@media (hover: hover) {
+  button:hover {
+    background: var(--fondo-curso);
+  }
 }
 
 button:disabled {
@@ -399,17 +417,67 @@ button:disabled {
   color: var(--suspenso);
 }
 
+/* Pie con autoría y enlaces */
+.pie {
+  margin-top: 20px;
+  padding-top: 8px;
+  border-top: 1px solid var(--linea);
+  font-size: 13px;
+  color: var(--tinta-suave);
+}
+
+.pie p {
+  margin: 0;
+}
+
+.pie-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.pie a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--acento);
+}
+
+/* Línea con la media que se queda abajo al bajar por la tabla (solo en pantallas estrechas) */
+.media-movil {
+  display: none;
+}
+
+/* En pantallas táctiles los controles miden al menos 44 px de alto */
+@media (pointer: coarse) {
+  .campo-nota,
+  select,
+  button {
+    min-height: 44px;
+  }
+}
+
 @media (max-width: 900px) {
   .contenido {
     grid-template-columns: 1fr;
   }
+
+  .media-movil {
+    display: flex;
+    align-items: center;
+    position: sticky;
+    bottom: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 6px 0;
+    background: var(--hoja);
+    border-top: 2px solid var(--linea-fuerte);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 @media (max-width: 560px) {
-  body {
-    font-size: 14px;
-  }
-
   .hoja {
     margin: 0;
     padding: 16px;
@@ -430,11 +498,24 @@ button:disabled {
   }
 
   .col-nota {
-    width: 5.2rem;
+    width: 5.4rem;
+  }
+
+  /* 16 px para que el iPhone no haga zoom al tocar el campo */
+  .campo-nota,
+  select,
+  button {
+    min-height: 44px;
+    font-size: 16px;
   }
 
   .campo-nota {
-    width: 4.6rem;
+    width: 4.8rem;
+  }
+
+  .ayuda,
+  .acciones p {
+    font-size: 14px;
   }
 
   .celda-resultado {
