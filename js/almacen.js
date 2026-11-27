@@ -12,8 +12,7 @@ function esObjetoPlano(valor) {
   return typeof valor === 'object' && valor !== null && !Array.isArray(valor);
 }
 
-// toISOString() da la fecha en UTC: en España, entre las 00:00 y la 01:00
-// o las 02:00 saldría la fecha del día anterior.
+// toISOString() va en UTC y de madrugada daba el día anterior
 function fechaLocal(fecha) {
   const mes = String(fecha.getMonth() + 1).padStart(2, '0');
   const dia = String(fecha.getDate()).padStart(2, '0');
@@ -25,7 +24,6 @@ export function guardarNotas(notas) {
     localStorage.setItem(CLAVE, JSON.stringify(notas));
     return true;
   } catch {
-    // En modo incógnito o con el almacenamiento lleno setItem puede fallar
     return false;
   }
 }
@@ -48,11 +46,7 @@ export function cargarNotas(idsModulos) {
 }
 
 export function borrarNotas() {
-  try {
-    localStorage.removeItem(CLAVE);
-  } catch {
-    // si no se puede acceder a localStorage tampoco había nada guardado
-  }
+  localStorage.removeItem(CLAVE);
 }
 
 export function exportarNotas(notas) {
@@ -67,7 +61,7 @@ export function exportarNotas(notas) {
   document.body.append(enlace);
   enlace.click();
   enlace.remove();
-  // Se libera un poco después para no cortar la descarga en algunos navegadores
+  // si se revoca enseguida a veces no se descarga
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 

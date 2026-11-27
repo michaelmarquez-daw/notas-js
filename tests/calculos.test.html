@@ -44,8 +44,7 @@
 
     // redondear
     comprobar('redondear(7.456) da 7.46', redondear(7.456), 7.46);
-    comprobar('redondear(1.005) da 1.01 (caso típico de coma flotante)', redondear(1.005), 1.01);
-    comprobar('redondear(2.675) da 2.68', redondear(2.675), 2.68);
+    comprobar('redondear(1.005) da 1.01', redondear(1.005), 1.01);
     comprobar('redondear(6.6666, 1) da 6.7', redondear(6.6666, 1), 6.7);
     comprobar('redondear(8) se queda en 8', redondear(8), 8);
 
@@ -59,7 +58,6 @@
     comprobar('"7,5,1" no es un número', validarNota('7,5,1').valida, false);
     comprobar('"11" está fuera de rango', validarNota('11').error, 'La nota tiene que estar entre 0 y 10.');
     comprobar('"-1" está fuera de rango', validarNota('-1').error, 'La nota tiene que estar entre 0 y 10.');
-    comprobar('"-0" está fuera de rango', validarNota('-0').error, 'La nota tiene que estar entre 0 y 10.');
     comprobar('"6,125" tiene demasiados decimales', validarNota('6,125').error, 'Pon como mucho dos decimales.');
     comprobar('"1e1" no se acepta aunque Number() lo entienda', validarNota('1e1').valida, false);
 

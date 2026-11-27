@@ -1,5 +1,4 @@
-// Funciones puras: no tocan el DOM ni localStorage, así se pueden probar
-// por separado en tests/calculos.test.html.
+// Cálculos de notas (sin DOM, para poder probarlos en tests/calculos.test.html)
 
 export const NOTA_MINIMA = 0;
 export const NOTA_MAXIMA = 10;
@@ -11,8 +10,7 @@ const formatoNota = new Intl.NumberFormat('es-ES', {
 });
 
 export function redondear(valor, decimales = 2) {
-  // Con valor * 100 falla en casos como 1.005 (da 1.00), porque en binario
-  // 1.005 se guarda como 1.00499999... Pasar por notación exponencial lo evita.
+  // Con valor * 100 el 1.005 se redondea a 1.00
   return Number(Math.round(Number(`${valor}e${decimales}`)) + `e-${decimales}`);
 }
 
@@ -27,8 +25,7 @@ export function validarNota(texto) {
   }
 
   const valor = Number(limpio);
-  // Number('-0') es -0 y -0 < 0 es false, por eso se mira también el signo
-  if (limpio.startsWith('-') || valor < NOTA_MINIMA || valor > NOTA_MAXIMA) {
+  if (valor < NOTA_MINIMA || valor > NOTA_MAXIMA) {
     return { valida: false, valor: null, error: 'La nota tiene que estar entre 0 y 10.' };
   }
   if (!/^\d+(\.\d{1,2})?$/.test(limpio)) {

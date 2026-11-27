@@ -1,6 +1,3 @@
-# Notas personales de estudio, no van al repositorio
-EXPLICACION.md
-
 # Sistema y editor
 .DS_Store
 Thumbs.db
@@ -10,6 +7,3 @@ desktop.ini
 
 # Archivos de notas exportados al probar la página
 notas-daw-*.json
-
-# Por si algún día se usa npm para herramientas
-node_modules/
